@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple travel currency converter using current exchange rates."
+    />
+    <title>Travel Currency Converter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="converter-card" aria-labelledby="page-title">
+        <header class="card-header">
+          <p class="eyebrow">Plan your spending</p>
+          <h1 id="page-title">Travel Currency Converter</h1>
+          <p class="intro">
+            Get a quick estimate before your next adventure.
+          </p>
+        </header>
+
+        <!-- The form collects the amount and both currencies. JavaScript
+             listens for the form's submit event when Convert is pressed. -->
+        <form id="converter-form" class="converter-form">
+          <div class="form-field">
+            <label for="amount">Amount</label>
+            <div class="amount-input">
+              <span id="currency-symbol" aria-hidden="true">kr</span>
+              <input
+                id="amount"
+                name="amount"
+                type="number"
+                min="0.01"
+                step="0.01"
+                inputmode="decimal"
+                value="1"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="currency-fields">
+            <div class="form-field">
+              <label for="from-currency">From currency</label>
+              <select id="from-currency" name="from-currency">
+                <option value="USD">USD — US Dollar</option>
+                <option value="NOK" selected>NOK — Norwegian Krone</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+              </select>
+            </div>
+
+            <div class="swap-mark" aria-hidden="true">→</div>
+
+            <div class="form-field">
+              <label for="to-currency">To currency</label>
+              <select id="to-currency" name="to-currency">
+                <option value="USD" selected>USD — US Dollar</option>
+                <option value="NOK">NOK — Norwegian Krone</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="JPY">JPY — Japanese Yen</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="quick-conversions">
+            <legend>Quick conversions</legend>
+            <div class="quick-button-list">
+              <button type="button" data-from="NOK" data-to="USD">
+                <span class="quick-currency">
+                  <span class="flag" aria-hidden="true">🇳🇴</span>
+                  NOK
+                </span>
+                <span aria-hidden="true">→</span>
+                <span class="quick-currency">
+                  <span class="flag" aria-hidden="true">🇺🇸</span>
+                  USD
+                </span>
+              </button>
+              <button type="button" data-from="EUR" data-to="USD">
+                <span class="quick-currency">
+                  <span class="flag" aria-hidden="true">🇪🇺</span>
+                  EUR
+                </span>
+                <span aria-hidden="true">→</span>
+                <span class="quick-currency">
+                  <span class="flag" aria-hidden="true">🇺🇸</span>
+                  USD
+                </span>
+              </button>
+              <button type="button" data-from="JPY" data-to="USD">
+                <span class="quick-currency">
+                  <span class="flag" aria-hidden="true">🇯🇵</span>
+                  JPY
+                </span>
+                <span aria-hidden="true">→</span>
+                <span class="quick-currency">
+                  <span class="flag" aria-hidden="true">🇺🇸</span>
+                  USD
+                </span>
+              </button>
+            </div>
+          </fieldset>
+
+          <button type="submit">Convert currency</button>
+        </form>
+
+        <div
+          id="result"
+          class="result"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <span class="result-label">Estimated conversion</span>
+          <strong id="result-text">Fetching the latest exchange rate...</strong>
+        </div>
+
+        <footer class="card-footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="last-updated">Last updated: Waiting for conversion</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
